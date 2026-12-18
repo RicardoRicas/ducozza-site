@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ducozza — Gestão Financeira, RH, Comercial e Projetos | Grupo Ricas</title>
+<meta name="claude:search" content="Site institucional de uma empresa de gestão financeira, RH, comercial e de projetos, com importação e exportação de teleinformática. Página única bilíngue em azul-marinho e azul elétrico, com seções de soluções, método, empresas do grupo e formulário de contato.">
+<meta name="description" content="Ducozza é a empresa do Grupo Ricas responsável pela gestão financeira, de pessoas, comercial e de projetos das empresas do grupo, além de importação e exportação de teleinformática.">
+<link rel="icon" type="image/png" href="icon-ducozza.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1338; --navy-2:#111C4A; --blue:#0A5CFF; --blue-2:#3B82FF; --ink:#1E2433;
+  --muted:#5B6478; --line:#E3E8F2; --bg:#F6F8FC; --white:#fff;
+  --radius:16px; --shadow:0 10px 30px rgba(10,19,56,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{font-family:'Montserrat',sans-serif;line-height:1.15;color:var(--navy)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:10px;font-weight:700;font-size:.95rem;transition:.25s;cursor:pointer;border:2px solid transparent}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#0047D6;transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,92,255,.35)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;background:rgba(255,255,255,0)}
+header.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(10,19,56,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo .logo-light,.nav-logo .logo-dark{height:50px;width:auto}
+.nav-logo .logo-dark{display:none}
+header.scrolled .logo-light{display:none}
+header.scrolled .logo-dark{display:block}
+.logo-light{filter:brightness(0) invert(1)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-weight:600;font-size:.93rem;color:#fff;opacity:.9;transition:.2s}
+header.scrolled .nav-links a{color:var(--navy)}
+.nav-links a:hover{opacity:1;color:var(--blue-2)}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.4);border-radius:8px;overflow:hidden}
+header.scrolled .lang{border-color:var(--line)}
+.lang button{background:none;border:0;padding:6px 10px;font:700 .78rem 'Manrope',sans-serif;color:#fff;cursor:pointer}
+header.scrolled .lang button{color:var(--navy)}
+.lang button.active{background:var(--blue);color:#fff!important}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
+.burger span{display:block;width:24px;height:2.5px;background:#fff;margin:5px 0;border-radius:2px;transition:.3s}
+header.scrolled .burger span{background:var(--navy)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--navy);color:#fff;overflow:hidden;padding:120px 0 80px}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 85% 20%,rgba(10,92,255,.35),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(59,130,255,.18),transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2.3rem,5vw,3.8rem);font-weight:900;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--blue-2)}
+.hero p.lead{font-size:1.13rem;color:#C9D3EE;max-width:560px;margin-bottom:34px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:30px;backdrop-filter:blur(6px)}
+.hero-card h3{color:#fff;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px;opacity:.85}
+.pillar{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.pillar:last-child{border-bottom:0}
+.pillar .ic{width:42px;height:42px;border-radius:10px;background:rgba(10,92,255,.25);display:grid;place-items:center;flex-shrink:0}
+.pillar .ic svg{width:22px;height:22px;stroke:#8FB4FF}
+.pillar b{display:block;font-size:.98rem}
+.pillar small{color:#9FB0D8;font-size:.84rem}
+.chart-line{margin-top:22px;height:60px}
+.chart-line path{stroke:var(--blue-2);stroke-width:3;fill:none;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s .5s forwards ease}
+.chart-line rect{fill:var(--blue-2)}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* SECTIONS */
+section{padding:110px 0}
+.section-head{max-width:720px;margin-bottom:60px}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800;margin-bottom:16px}
+.section-head p{color:var(--muted);font-size:1.07rem}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-text p{color:var(--muted);margin-bottom:18px;font-size:1.04rem}
+.about-text strong{color:var(--navy)}
+.about-visual{position:relative;background:var(--bg);border-radius:24px;padding:46px;border:1px solid var(--line)}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hub-center{grid-column:1/-1;background:var(--navy);color:#fff;border-radius:14px;padding:24px;text-align:center}
+.hub-center img{height:38px;margin:0 auto 8px;filter:brightness(0) invert(1)}
+.hub-center small{color:#9FB0D8;letter-spacing:.18em;font-size:.72rem;font-weight:700}
+.hub-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;font-weight:700;color:var(--navy);font-size:.93rem;display:flex;gap:10px;align-items:center}
+.hub-item i{width:10px;height:10px;border-radius:3px;background:var(--blue);flex-shrink:0}
+
+/* SERVICES */
+.services{background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:var(--radius);padding:34px 30px;border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--blue);transition:.4s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card:hover::after{width:100%}
+.card .ic{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;margin-bottom:22px}
+.card .ic svg{width:26px;height:26px;stroke:#fff}
+.card h3{font-size:1.2rem;margin-bottom:12px}
+.card p{color:var(--muted);font-size:.96rem;margin-bottom:16px}
+.card ul{list-style:none}
+.card li{font-size:.9rem;padding:5px 0 5px 22px;position:relative;color:var(--ink)}
+.card li::before{content:"";position:absolute;left:0;top:12px;width:12px;height:2px;background:var(--blue)}
+.card.feature{grid-column:span 3;display:grid;grid-template-columns:auto 1fr 1fr;gap:34px;align-items:center;background:var(--navy);border-color:var(--navy)}
+.card.feature h3{color:#fff}
+.card.feature p{color:#C9D3EE;margin:0}
+.card.feature li{color:#E3E9FA}
+.card.feature .ic{background:var(--blue);margin:0}
+
+/* METHOD */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s;position:relative}
+.step{position:relative;padding:30px 24px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font:900 2.6rem 'Montserrat';color:transparent;-webkit-text-stroke:1.5px var(--blue);display:block;margin-bottom:12px}
+.step h3{font-size:1.1rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* GROUP */
+.group{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.group::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 100% 0,rgba(10,92,255,.3),transparent 60%)}
+.group .container{position:relative}
+.group h2{color:#fff}
+.group .section-head p{color:#C9D3EE}
+.companies{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.company{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);border-radius:var(--radius);padding:30px;transition:.3s}
+.company:hover{background:rgba(255,255,255,.08);border-color:var(--blue-2)}
+.company .tag{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:var(--blue-2);text-transform:uppercase}
+.company h3{color:#fff;font-size:1.3rem;margin:10px 0}
+.company p{color:#B8C4E4;font-size:.94rem;margin-bottom:16px}
+.company a{font-weight:700;font-size:.9rem;color:#fff;border-bottom:2px solid var(--blue-2);padding-bottom:2px}
+.company.self{background:var(--blue);border-color:var(--blue)}
+.company.self .tag{color:#D6E4FF}
+.company.self p{color:#E6EEFF}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.why{padding:6px 0}
+.why .n{font:900 2.4rem 'Montserrat';color:var(--blue);line-height:1;margin-bottom:10px}
+.why h3{font-size:1.05rem;margin-bottom:6px}
+.why p{color:var(--muted);font-size:.93rem}
+
+/* CONTACT */
+.contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px}
+.info-item{display:flex;gap:16px;margin-bottom:26px}
+.info-item .ic{width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0}
+.info-item .ic svg{width:20px;height:20px;stroke:var(--blue)}
+.info-item small{display:block;color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.info-item span{font-weight:600;color:var(--navy)}
+form{background:#fff;border-radius:20px;padding:38px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:.83rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font:500 .95rem 'Manrope';margin-bottom:18px;background:#FBFCFF;transition:.2s;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);background:#fff}
+textarea{min-height:120px;resize:vertical}
+form .btn{width:100%;justify-content:center}
+
+/* FOOTER */
+footer{background:#060C26;color:#9FB0D8;padding:56px 0 28px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.08)}
+.foot img{height:40px;filter:brightness(0) invert(1);margin-bottom:12px}
+.foot h4{color:#fff;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.foot a{display:block;font-size:.92rem;padding:3px 0}
+.foot a:hover{color:#fff}
+.copy{padding-top:24px;font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:980px){
+  .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .cards,.companies{grid-template-columns:1fr 1fr}
+  .card.feature{grid-column:span 2;grid-template-columns:1fr}
+  .steps,.why-grid{grid-template-columns:1fr 1fr}
+  .nav-links{position:fixed;top:78px;left:0;right:0;background:#fff;flex-direction:column;padding:24px;gap:18px;box-shadow:0 10px 30px rgba(0,0,0,.1);display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{color:var(--navy)!important}
+  .lang{border-color:var(--line)!important}.lang button{color:var(--navy)!important}
+  .burger{display:block}
+}
+@media (max-width:620px){
+  section{padding:80px 0}
+  .cards,.companies,.steps,.why-grid,.row{grid-template-columns:1fr}
+  .card.feature{grid-column:span 1}
+  .nav-logo .logo-light,.nav-logo .logo-dark{height:34px}
+  form{padding:26px}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="container nav">
+    <a href="#inicio" class="nav-logo" aria-label="Ducozza">
+      <img class="logo-light" src="logo-ducozza.png" alt="Ducozza">
+      <img class="logo-dark" src="logo-ducozza.png" alt="Ducozza">
+    </a>
+    <nav class="nav-links" id="menu">
+      <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+      <a href="#servicos" data-pt="Soluções" data-en="Solutions">Soluções</a>
+      <a href="#metodo" data-pt="Como atuamos" data-en="How we work">Como atuamos</a>
+      <a href="#grupo" data-pt="Grupo Ricas" data-en="Ricas Group">Grupo Ricas</a>
+      <a href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+      <div class="lang"><button class="active" data-lang="pt">PT</button><button data-lang="en">EN</button></div>
+    </nav>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid"></div>
+  <div class="container hero-inner">
+    <div class="reveal">
+      <span class="eyebrow" data-pt="Gestão de empresas e projetos · Grupo Ricas" data-en="Business & project management · Ricas Group">Gestão de empresas e projetos · Grupo Ricas</span>
+      <h1 data-pt="A gestão que <em>sustenta</em> o crescimento do Grupo Ricas." data-en="The management that <em>powers</em> the growth of Ricas Group.">A gestão que <em>sustenta</em> o crescimento do Grupo Ricas.</h1>
+      <p class="lead" data-pt="A Ducozza concentra a gestão financeira, de pessoas, comercial e de projetos das empresas do grupo — e conduz a importação e exportação de equipamentos de teleinformática. Enquanto as operações entregam tecnologia, nós garantimos números, processos e pessoas em ordem." data-en="Ducozza centralizes financial, people, commercial and project management for the group's companies — and runs the import and export of telecom & IT equipment. While operations deliver technology, we keep numbers, processes and people in order.">A Ducozza concentra a gestão financeira, de pessoas, comercial e de projetos das empresas do grupo — e conduz a importação e exportação de equipamentos de teleinformática. Enquanto as operações entregam tecnologia, nós garantimos números, processos e pessoas em ordem.</p>
+      <div class="actions">
+        <a href="#servicos" class="btn btn-primary" data-pt="Conheça nossas soluções →" data-en="Explore our solutions →">Conheça nossas soluções →</a>
+        <a href="#contato" class="btn btn-ghost" data-pt="Fale conosco" data-en="Talk to us">Fale conosco</a>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <h3 data-pt="Pilares de gestão" data-en="Management pillars">Pilares de gestão</h3>
+      <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><b data-pt="Financeiro" data-en="Finance">Financeiro</b><small data-pt="Caixa, custos, orçamento e resultado" data-en="Cash, costs, budget and results">Caixa, custos, orçamento e resultado</small></div></div>
+      <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg></div><div><b data-pt="Recursos Humanos" data-en="Human Resources">Recursos Humanos</b><small data-pt="Pessoas, equipes técnicas e treinamento" data-en="People, technical teams and training">Pessoas, equipes técnicas e treinamento</small></div></div>
+      <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg></div><div><b data-pt="Comercial" data-en="Commercial">Comercial</b><small data-pt="Propostas, contratos e relacionamento" data-en="Proposals, contracts and relationships">Propostas, contratos e relacionamento</small></div></div>
+      <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4M7 15h4"/></svg></div><div><b data-pt="Projetos (PMO)" data-en="Projects (PMO)">Projetos (PMO)</b><small data-pt="Planejamento, prazos e indicadores" data-en="Planning, deadlines and KPIs">Planejamento, prazos e indicadores</small></div></div>
+      <svg class="chart-line" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 52 L60 52 L85 30 L150 30 L185 14 L240 14 L290 6"/><rect x="284" y="0" width="12" height="12" rx="2"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <span class="eyebrow" data-pt="Quem somos" data-en="Who we are">Quem somos</span>
+      <h2 class="section-head" style="margin-bottom:24px;font-size:clamp(1.9rem,3.4vw,2.6rem)" data-pt="O centro de gestão do Grupo Ricas." data-en="The management hub of Ricas Group.">O centro de gestão do Grupo Ricas.</h2>
+      <p data-pt="A <strong>Ducozza</strong> nasceu para que cada empresa do grupo possa se dedicar ao que faz de melhor: entregar tecnologia. Reunimos em uma única estrutura as áreas que dão sustentação ao negócio — <strong>financeiro, RH, comercial e gestão de projetos</strong>." data-en="<strong>Ducozza</strong> was created so that each group company can focus on what it does best: delivering technology. We bring together in a single structure the areas that support the business — <strong>finance, HR, sales and project management</strong>."><strong>Ducozza</strong> nasceu para que cada empresa do grupo possa se dedicar ao que faz de melhor: entregar tecnologia. Reunimos em uma única estrutura as áreas que dão sustentação ao negócio — <strong>financeiro, RH, comercial e gestão de projetos</strong>.</p>
+      <p data-pt="Com processos padronizados, indicadores claros e uma visão consolidada do grupo, transformamos dados em decisão e projetos em resultado. Também atuamos na <strong>importação e exportação de teleinformática</strong>, apoiando a cadeia de suprimentos das operações no Brasil e no exterior." data-en="With standardized processes, clear KPIs and a consolidated view of the group, we turn data into decisions and projects into results. We also handle the <strong>import and export of telecom & IT equipment</strong>, supporting the supply chain of operations in Brazil and abroad.">Com processos padronizados, indicadores claros e uma visão consolidada do grupo, transformamos dados em decisão e projetos em resultado. Também atuamos na <strong>importação e exportação de teleinformática</strong>, apoiando a cadeia de suprimentos das operações no Brasil e no exterior.</p>
+    </div>
+    <div class="about-visual reveal">
+      <div class="hub">
+        <div class="hub-center"><img src="logo-ducozza.png" alt="Ducozza"><small data-pt="GESTÃO CENTRALIZADA" data-en="CENTRALIZED MANAGEMENT">GESTÃO CENTRALIZADA</small></div>
+        <div class="hub-item"><i></i><span data-pt="Financeiro & Controladoria" data-en="Finance & Controlling">Financeiro & Controladoria</span></div>
+        <div class="hub-item"><i></i><span data-pt="Gente & Gestão (RH)" data-en="People & HR">Gente & Gestão (RH)</span></div>
+        <div class="hub-item"><i></i><span data-pt="Comercial & Contratos" data-en="Sales & Contracts">Comercial & Contratos</span></div>
+        <div class="hub-item"><i></i><span data-pt="Escritório de Projetos" data-en="Project Office">Escritório de Projetos</span></div>
+        <div class="hub-item" style="grid-column:1/-1"><i></i><span data-pt="Importação & Exportação de Teleinformática" data-en="Telecom & IT Import / Export">Importação & Exportação de Teleinformática</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-pt="Soluções" data-en="Solutions">Soluções</span>
+      <h2 data-pt="Gestão completa para empresas e projetos." data-en="End-to-end management for companies and projects.">Gestão completa para empresas e projetos.</h2>
+      <p data-pt="Cada área opera de forma integrada, com uma visão única dos números, das pessoas e dos contratos de todo o grupo." data-en="Every area works in an integrated way, with a single view of numbers, people and contracts across the group.">Cada área opera de forma integrada, com uma visão única dos números, das pessoas e dos contratos de todo o grupo.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3 data-pt="Gestão Financeira" data-en="Financial Management">Gestão Financeira</h3>
+        <p data-pt="Controle rigoroso do caixa e da rentabilidade de cada empresa e de cada projeto." data-en="Tight control of cash and profitability for each company and each project.">Controle rigoroso do caixa e da rentabilidade de cada empresa e de cada projeto.</p>
+        <ul>
+          <li data-pt="Contas a pagar e a receber" data-en="Accounts payable & receivable">Contas a pagar e a receber</li>
+          <li data-pt="Fluxo de caixa e orçamento" data-en="Cash flow and budgeting">Fluxo de caixa e orçamento</li>
+          <li data-pt="Faturamento e conciliação" data-en="Billing and reconciliation">Faturamento e conciliação</li>
+          <li data-pt="DRE gerencial por empresa e projeto" data-en="Management P&L by company and project">DRE gerencial por empresa e projeto</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg></div>
+        <h3 data-pt="Recursos Humanos" data-en="Human Resources">Recursos Humanos</h3>
+        <p data-pt="Pessoas certas, bem treinadas e engajadas para as operações técnicas do grupo." data-en="The right people, well trained and engaged, for the group's technical operations.">Pessoas certas, bem treinadas e engajadas para as operações técnicas do grupo.</p>
+        <ul>
+          <li data-pt="Recrutamento e seleção" data-en="Recruiting and hiring">Recrutamento e seleção</li>
+          <li data-pt="Admissão, folha e benefícios" data-en="Onboarding, payroll and benefits">Admissão, folha e benefícios</li>
+          <li data-pt="Treinamento e certificações técnicas" data-en="Training and technical certifications">Treinamento e certificações técnicas</li>
+          <li data-pt="Avaliação de desempenho" data-en="Performance reviews">Avaliação de desempenho</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg></div>
+        <h3 data-pt="Gestão Comercial" data-en="Commercial Management">Gestão Comercial</h3>
+        <p data-pt="Do primeiro contato ao contrato assinado, com propostas consistentes e margens protegidas." data-en="From first contact to signed contract, with consistent proposals and protected margins.">Do primeiro contato ao contrato assinado, com propostas consistentes e margens protegidas.</p>
+        <ul>
+          <li data-pt="Prospecção e funil de vendas (CRM)" data-en="Prospecting and sales pipeline (CRM)">Prospecção e funil de vendas (CRM)</li>
+          <li data-pt="Propostas, RFIs e RFPs" data-en="Proposals, RFIs and RFPs">Propostas, RFIs e RFPs</li>
+          <li data-pt="Precificação e gestão de contratos" data-en="Pricing and contract management">Precificação e gestão de contratos</li>
+          <li data-pt="Pós-venda e relacionamento" data-en="After-sales and account management">Pós-venda e relacionamento</li>
+        </ul>
+      </div>
+      <div class="card feature reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4M7 15h4"/></svg></div>
+        <div>
+          <h3 style="font-size:1.45rem;margin-bottom:10px" data-pt="Gestão de Projetos (PMO)" data-en="Project Management (PMO)">Gestão de Projetos (PMO)</h3>
+          <p data-pt="Projetos de telecom, fibra óptica, DAS/5G, NOC, segurança e automação exigem disciplina. Nosso escritório de projetos acompanha escopo, cronograma, custo e qualidade de ponta a ponta — com relatórios claros para o cliente e para a diretoria." data-en="Telecom, fiber, DAS/5G, NOC, security and automation projects demand discipline. Our project office tracks scope, schedule, cost and quality end to end — with clear reports for clients and leadership.">Projetos de telecom, fibra óptica, DAS/5G, NOC, segurança e automação exigem disciplina. Nosso escritório de projetos acompanha escopo, cronograma, custo e qualidade de ponta a ponta — com relatórios claros para o cliente e para a diretoria.</p>
+        </div>
+        <ul>
+          <li data-pt="Planejamento, cronograma e marcos" data-en="Planning, schedule and milestones">Planejamento, cronograma e marcos</li>
+          <li data-pt="Controle de custos e medições" data-en="Cost control and progress billing">Controle de custos e medições</li>
+          <li data-pt="Gestão de riscos e de fornecedores" data-en="Risk and supplier management">Gestão de riscos e de fornecedores</li>
+          <li data-pt="Indicadores e relatórios de status" data-en="KPIs and status reports">Indicadores e relatórios de status</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3 data-pt="Importação & Exportação" data-en="Import & Export">Importação & Exportação</h3>
+        <p data-pt="Suprimentos de teleinformática com a pegada Brasil–EUA do grupo." data-en="Telecom & IT supply with the group's Brazil–USA footprint.">Suprimentos de teleinformática com a pegada Brasil–EUA do grupo.</p>
+        <ul>
+          <li data-pt="Equipamentos de telecom e TI" data-en="Telecom and IT equipment">Equipamentos de telecom e TI</li>
+          <li data-pt="Cotação internacional e logística" data-en="International sourcing and logistics">Cotação internacional e logística</li>
+          <li data-pt="Desembaraço e documentação" data-en="Customs and documentation">Desembaraço e documentação</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+        <h3 data-pt="Controladoria & Indicadores" data-en="Controlling & KPIs">Controladoria & Indicadores</h3>
+        <p data-pt="Uma visão consolidada do grupo para decisões rápidas e seguras." data-en="A consolidated view of the group for fast, confident decisions.">Uma visão consolidada do grupo para decisões rápidas e seguras.</p>
+        <ul>
+          <li data-pt="Dashboards gerenciais" data-en="Management dashboards">Dashboards gerenciais</li>
+          <li data-pt="Consolidação entre empresas" data-en="Cross-company consolidation">Consolidação entre empresas</li>
+          <li data-pt="Planejamento estratégico" data-en="Strategic planning">Planejamento estratégico</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3 data-pt="Administrativo & Compliance" data-en="Admin & Compliance">Administrativo & Compliance</h3>
+        <p data-pt="Base administrativa sólida para operar com segurança e transparência." data-en="A solid administrative base to operate safely and transparently.">Base administrativa sólida para operar com segurança e transparência.</p>
+        <ul>
+          <li data-pt="Compras e gestão de fornecedores" data-en="Procurement and supplier management">Compras e gestão de fornecedores</li>
+          <li data-pt="Documentação e certidões" data-en="Documents and certificates">Documentação e certidões</li>
+          <li data-pt="Processos e políticas internas" data-en="Internal processes and policies">Processos e políticas internas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section id="metodo">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-pt="Como atuamos" data-en="How we work">Como atuamos</span>
+      <h2 data-pt="Método simples, resultado mensurável." data-en="A simple method, measurable results.">Método simples, resultado mensurável.</h2>
+      <p data-pt="Aplicamos o mesmo ciclo de gestão a cada empresa e a cada projeto do grupo." data-en="We apply the same management cycle to every company and every project in the group.">Aplicamos o mesmo ciclo de gestão a cada empresa e a cada projeto do grupo.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3 data-pt="Diagnóstico" data-en="Assessment">Diagnóstico</h3><p data-pt="Levantamos números, processos, equipe e contratos para entender o ponto de partida." data-en="We map numbers, processes, team and contracts to understand the starting point.">Levantamos números, processos, equipe e contratos para entender o ponto de partida.</p></div>
+      <div class="step reveal"><h3 data-pt="Planejamento" data-en="Planning">Planejamento</h3><p data-pt="Definimos metas, orçamento, cronograma e responsáveis — tudo documentado." data-en="We set targets, budget, schedule and owners — all documented.">Definimos metas, orçamento, cronograma e responsáveis — tudo documentado.</p></div>
+      <div class="step reveal"><h3 data-pt="Execução" data-en="Execution">Execução</h3><p data-pt="Acompanhamos a operação no dia a dia, com rotinas financeiras, de RH e comerciais." data-en="We follow operations day to day, with finance, HR and sales routines.">Acompanhamos a operação no dia a dia, com rotinas financeiras, de RH e comerciais.</p></div>
+      <div class="step reveal"><h3 data-pt="Medição" data-en="Measurement">Medição</h3><p data-pt="Indicadores e relatórios periódicos mostram o que funciona e o que ajustar." data-en="KPIs and regular reports show what works and what to adjust.">Indicadores e relatórios periódicos mostram o que funciona e o que ajustar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GRUPO -->
+<section class="group" id="grupo">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="color:#8FB4FF" data-pt="Grupo Ricas" data-en="Ricas Group">Grupo Ricas</span>
+      <h2 data-pt="Uma gestão, várias empresas." data-en="One management, several companies.">Uma gestão, várias empresas.</h2>
+      <p data-pt="A Ducozza dá suporte de gestão às empresas do Grupo Ricas, que há mais de duas décadas entrega tecnologia em ambientes de alta exigência no Brasil e nos EUA." data-en="Ducozza provides management support to the Ricas Group companies, which have delivered technology in demanding environments in Brazil and the USA for more than two decades.">A Ducozza dá suporte de gestão às empresas do Grupo Ricas, que há mais de duas décadas entrega tecnologia em ambientes de alta exigência no Brasil e nos EUA.</p>
+    </div>
+    <div class="companies">
+      <div class="company self reveal">
+        <span class="tag" data-pt="Gestão" data-en="Management">Gestão</span>
+        <h3>Ducozza</h3>
+        <p data-pt="Financeiro, RH, comercial, gestão de projetos e importação/exportação de teleinformática." data-en="Finance, HR, sales, project management and telecom & IT import/export.">Financeiro, RH, comercial, gestão de projetos e importação/exportação de teleinformática.</p>
+      </div>
+      <div class="company reveal">
+        <span class="tag" data-pt="Tecnologia · desde 2000" data-en="Technology · since 2000">Tecnologia · desde 2000</span>
+        <h3>Ricas Soluções em TI</h3>
+        <p data-pt="Fibra óptica, DAS/5G, cibersegurança, NOC/SOC, PABX/VoIP, telemetria SNMP, CFTV e controle de acesso." data-en="Fiber optics, DAS/5G, cybersecurity, NOC/SOC, PBX/VoIP, SNMP telemetry, CCTV and access control.">Fibra óptica, DAS/5G, cibersegurança, NOC/SOC, PABX/VoIP, telemetria SNMP, CFTV e controle de acesso.</p>
+        <a href="https://www.ricas.com.br" target="_blank" rel="noopener" data-pt="ricas.com.br →" data-en="ricas.com.br →">ricas.com.br →</a>
+      </div>
+      <div class="company reveal">
+        <span class="tag" data-pt="Integrações & plataformas" data-en="Integrations & platforms">Integrações & plataformas</span>
+        <h3>Fábrica de API</h3>
+        <p data-pt="Desenvolvimento de APIs, integrações e plataformas como o NOC Cardiológico." data-en="APIs, integrations and platforms such as the Cardiac NOC.">Desenvolvimento de APIs, integrações e plataformas como o NOC Cardiológico.</p>
+        <a href="https://www.fabricadeapi.com.br" target="_blank" rel="noopener">fabricadeapi.com.br →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="container">
+    <div class="section-head center reveal" style="text-align:center">
+      <span class="eyebrow" data-pt="Por que a Ducozza" data-en="Why Ducozza">Por que a Ducozza</span>
+      <h2 data-pt="Gestão feita por quem entende de tecnologia." data-en="Management by people who understand technology.">Gestão feita por quem entende de tecnologia.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal"><div class="n">01</div><h3 data-pt="Visão consolidada" data-en="Consolidated view">Visão consolidada</h3><p data-pt="Todas as empresas e projetos do grupo em um único painel de gestão." data-en="All group companies and projects in a single management view.">Todas as empresas e projetos do grupo em um único painel de gestão.</p></div>
+      <div class="why reveal"><div class="n">02</div><h3 data-pt="Conhecimento técnico" data-en="Technical know-how">Conhecimento técnico</h3><p data-pt="Entendemos os projetos de telecom e TI que gerimos — do orçamento à medição." data-en="We understand the telecom and IT projects we manage — from budget to billing.">Entendemos os projetos de telecom e TI que gerimos — do orçamento à medição.</p></div>
+      <div class="why reveal"><div class="n">03</div><h3 data-pt="Processos padronizados" data-en="Standard processes">Processos padronizados</h3><p data-pt="Rotinas documentadas que dão previsibilidade e escala ao crescimento." data-en="Documented routines that bring predictability and scale to growth.">Rotinas documentadas que dão previsibilidade e escala ao crescimento.</p></div>
+      <div class="why reveal"><div class="n">04</div><h3 data-pt="Brasil & EUA" data-en="Brazil & USA">Brasil & EUA</h3><p data-pt="Estrutura preparada para operações e suprimentos nos dois países." data-en="A structure ready for operations and supply in both countries.">Estrutura preparada para operações e suprimentos nos dois países.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact" id="contato">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-pt="Contato" data-en="Contact">Contato</span>
+      <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:16px" data-pt="Vamos conversar sobre gestão?" data-en="Let's talk about management.">Vamos conversar sobre gestão?</h2>
+      <p style="color:var(--muted);margin-bottom:34px" data-pt="Fornecedores, parceiros, candidatos e clientes do grupo: envie sua mensagem e retornaremos em breve." data-en="Suppliers, partners, candidates and group clients: send us a message and we'll get back to you shortly.">Fornecedores, parceiros, candidatos e clientes do grupo: envie sua mensagem e retornaremos em breve.</p>
+      <div class="info-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small data-pt="Endereço" data-en="Address">Endereço</small><span>Rua Cesar de Meneses, 126 – Homero Thon<br>Santo André – SP</span></div></div>
+      <div class="info-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small data-pt="Telefone" data-en="Phone">Telefone</small><span><a href="tel:+551134056767">+55 11 3405-6767</a></span></div></div>
+      <div class="info-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div><div><small>E-mail</small><span><a href="mailto:ricas@ricas.com.br">ricas@ricas.com.br</a></span></div></div>
+    </div>
+    <form class="reveal" action="https://formsubmit.co/ricas@ricas.com.br" method="POST">
+      <input type="hidden" name="_subject" value="Contato pelo site Ducozza">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none">
+      <div class="row">
+        <div><label data-pt="Nome" data-en="Name">Nome</label><input name="nome" required></div>
+        <div><label data-pt="Empresa" data-en="Company">Empresa</label><input name="empresa"></div>
+      </div>
+      <div class="row">
+        <div><label>E-mail</label><input type="email" name="email" required></div>
+        <div><label data-pt="Telefone" data-en="Phone">Telefone</label><input name="telefone"></div>
+      </div>
+      <label data-pt="Assunto" data-en="Subject">Assunto</label>
+      <select name="assunto" id="assunto">
+        <option data-pt="Gestão de projetos" data-en="Project management">Gestão de projetos</option>
+        <option data-pt="Comercial / propostas" data-en="Sales / proposals">Comercial / propostas</option>
+        <option data-pt="Financeiro / fornecedores" data-en="Finance / suppliers">Financeiro / fornecedores</option>
+        <option data-pt="Trabalhe conosco (RH)" data-en="Careers (HR)">Trabalhe conosco (RH)</option>
+        <option data-pt="Importação / exportação" data-en="Import / export">Importação / exportação</option>
+        <option data-pt="Outro" data-en="Other">Outro</option>
+      </select>
+      <label data-pt="Mensagem" data-en="Message">Mensagem</label>
+      <textarea name="mensagem" required></textarea>
+      <button class="btn btn-primary" type="submit" data-pt="Enviar mensagem" data-en="Send message">Enviar mensagem</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div style="max-width:340px">
+        <img src="logo-ducozza.png" alt="Ducozza">
+        <p style="font-size:.92rem" data-pt="Gestão financeira, de pessoas, comercial e de projetos do Grupo Ricas. Importação e exportação de teleinformática." data-en="Financial, people, commercial and project management for Ricas Group. Telecom & IT import and export.">Gestão financeira, de pessoas, comercial e de projetos do Grupo Ricas. Importação e exportação de teleinformática.</p>
+      </div>
+      <div><h4 data-pt="Navegação" data-en="Navigation">Navegação</h4><a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a><a href="#servicos" data-pt="Soluções" data-en="Solutions">Soluções</a><a href="#metodo" data-pt="Como atuamos" data-en="How we work">Como atuamos</a><a href="#contato" data-pt="Contato" data-en="Contact">Contato</a></div>
+      <div><h4 data-pt="Grupo Ricas" data-en="Ricas Group">Grupo Ricas</h4><a href="https://www.ricas.com.br" target="_blank" rel="noopener">Ricas Soluções em TI</a><a href="https://www.fabricadeapi.com.br" target="_blank" rel="noopener">Fábrica de API</a></div>
+    </div>
+    <div class="copy"><span>© <span id="y"></span> Ducozza · Grupo Ricas. <span data-pt="Todos os direitos reservados." data-en="All rights reserved.">Todos os direitos reservados.</span></span><span>Santo André · SP · Brasil</span></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const header=document.getElementById('top');
+const onScroll=()=>header.classList.toggle('scrolled',window.scrollY>40);
+window.addEventListener('scroll',onScroll);onScroll();
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+function setLang(l){
+  document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  document.querySelectorAll('[data-pt]').forEach(el=>{el.innerHTML=el.dataset[l]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  try{localStorage.setItem('dcz-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+const f=document.querySelector('form');
+if(window.self!==window.top){f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('button').textContent=document.documentElement.lang==='en'?'Preview only — form works on the live site':'Prévia — o envio funciona no site publicado'})}
+try{const s=localStorage.getItem('dcz-lang');if(s==='en')setLang('en')}catch(e){}
+</script>
+</body>
+</html>
